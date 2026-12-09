@@ -1,0 +1,7 @@
+Artificial Intelligence is transforming the way we interact with technology.
+
+Document Intelligence allows applications to understand and retrieve information from documents.
+
+Retrieval Augmented Generation, also known as RAG, combines information retrieval with large language models.
+
+IntelliDocs will use document processing, embeddings, vector search, and Gemini to answer questions from uploaded documents.
