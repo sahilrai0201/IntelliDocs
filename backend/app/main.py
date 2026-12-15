@@ -9,6 +9,10 @@ app = FastAPI()
 class Document(BaseModel):
     name: str
 
+# Define request body structure for chat
+class Question(BaseModel):
+    question: str    
+
 # Home endpoint
 @app.get("/")
 def home():
@@ -30,4 +34,12 @@ def add_document(document: Document):
     return {
         "message": "Document received successfully",
         "document_name": document.name
+    }
+
+# POST endpoint for receiving user questions
+@app.post("/api/chat")
+def chat(data: Question):
+    return {
+        "received_question": data.question,
+        "message": "Question received successfully"
     }
