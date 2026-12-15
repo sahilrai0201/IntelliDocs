@@ -1,5 +1,5 @@
 
-from mock_llm import generate_answer
+from app.services.mock_llm import generate_answer
 
 # Sample user question
 question = "What is Artificial Intelligence?"

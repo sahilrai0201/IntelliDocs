@@ -1,7 +1,11 @@
 # IntelliDocs - Document Processor
 
+from pathlib import Path
+
 # Configuration
-file_path = "sample.txt"
+BASE_DIR = Path(__file__).resolve().parents[2]
+file_path = BASE_DIR / "sample_data" / "sample.txt"
+
 chunk_size = 20
 overlap = 5
 
