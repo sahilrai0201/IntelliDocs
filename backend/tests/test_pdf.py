@@ -11,12 +11,20 @@ pdf_path = BASE_DIR / "sample_data" / "sample.pdf"
 # Extract PDF content
 pages = extract_text_from_pdf(pdf_path)
 
+print("Document ID:", pages[0]["document_id"])
+
+print(
+    "All pages share the same ID:",
+    all(page["document_id"] == pages[0]["document_id"] for page in pages)
+)
+
 # Display extracted information
 print("PDF extraction successful!")
 print("Total pages:", len(pages))
 
 for page in pages:
     print(f"\nPage {page['page_number']}:")
+    print("Filename:", page["filename"])
     print("Has text:", page["has_text"])
     print(page["text"][:500])
 
