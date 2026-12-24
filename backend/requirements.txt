@@ -4,3 +4,4 @@ google-genai==3.9.0
 python-dotenv==1.2.4
 pypdf==7.4.0
 sentence-transformers==6.3.0
+pymongo==4.20.3
