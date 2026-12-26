@@ -60,42 +60,44 @@ def create_document_chunks(pages, chunk_size=20, overlap=5):
     return document_chunks
 
 
-# Configuration
-BASE_DIR = Path(__file__).resolve().parents[2]
-file_path = BASE_DIR / "sample_data" / "sample.txt"
+# Main guard: Execute sample code only when this file runs directly
+if __name__ == "__main__":
 
-chunk_size = 20
-overlap = 5
+    # Configuration
+    BASE_DIR = Path(__file__).resolve().parents[2]
+    file_path = BASE_DIR / "sample_data" / "sample.txt"
 
+    chunk_size = 20
+    overlap = 5
 
-try:
-    # Step 1: Read the document
-    with open(file_path, "r", encoding="utf-8") as file:
-        content = file.read()
+    try:
+        # Step 1: Read the document
+        with open(file_path, "r", encoding="utf-8") as file:
+            content = file.read()
 
-    # Step 2: Handle empty documents
-    if not content.strip():
-        print("Error: The file is empty.")
+        # Step 2: Handle empty documents
+        if not content.strip():
+            print("Error: The file is empty.")
 
-    else:
-        print("Document loaded successfully!")
+        else:
+            print("Document loaded successfully!")
 
-        # Step 3: Count characters and words
-        total_characters = len(content)
-        total_words = len(content.split())
+            # Step 3: Count characters and words
+            total_characters = len(content)
+            total_words = len(content.split())
 
-        print("Total characters:", total_characters)
-        print("Total words:", total_words)
+            print("Total characters:", total_characters)
+            print("Total words:", total_words)
 
-        # Step 4: Generate chunks using the reusable function
-        chunks = create_chunks(content, chunk_size, overlap)
+            # Step 4: Generate chunks using the reusable function
+            chunks = create_chunks(content, chunk_size, overlap)
 
-        # Step 5: Display chunks
-        print("\nTotal chunks:", len(chunks))
+            # Step 5: Display chunks
+            print("\nTotal chunks:", len(chunks))
 
-        for index, chunk in enumerate(chunks, start=1):
-            print(f"\nChunk {index}:")
-            print(chunk)
+            for index, chunk in enumerate(chunks, start=1):
+                print(f"\nChunk {index}:")
+                print(chunk)
 
-except FileNotFoundError:
-    print("Error: The file was not found.")
+    except FileNotFoundError:
+        print("Error: The file was not found.")
